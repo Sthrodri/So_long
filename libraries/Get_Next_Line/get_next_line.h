@@ -1,43 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_arguments_d_i.c                                 :+:      :+:    :+:   */
+/*   get_next_line.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sthrodri <sthrodri@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/14 17:51:15 by sthrodri          #+#    #+#             */
-/*   Updated: 2024/12/14 17:51:15 by sthrodri         ###   ########.fr       */
+/*   Created: 2025/01/15 02:21:58 by sthrodri          #+#    #+#             */
+/*   Updated: 2025/01/15 02:22:06 by sthrodri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#ifndef GET_NEXT_LINE_H
 
-static void	ft_putnbr(int nbr)
-{
-	int	sum;
+# define GET_NEXT_LINE_H
 
-	sum = 0;
-	if (nbr < 0)
-	{
-		write(1, "-", 1);
-		nbr *= -1;
-		if (nbr == -2147483648)
-		{
-			nbr--;
-			sum = 1;
-		}
-	}
-	if (nbr < 10)
-		ft_putchar_fd(nbr + 48 + sum, 1);
-	else
-	{
-		ft_putnbr(nbr / 10);
-		ft_putnbr(nbr % 10 + sum);
-	}
-}
+# include "../Libft/libft.h"
 
-int	ft_arguments_d_i(int c)
-{
-	ft_putnbr(c);
-	return (ft_decimal_length(c));
-}
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 42
+# endif
+
+char	*get_next_line(int fd);
+
+#endif

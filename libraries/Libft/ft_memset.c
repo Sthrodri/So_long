@@ -5,24 +5,16 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: sthrodri <sthrodri@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/14 17:58:22 by sthrodri          #+#    #+#             */
-/*   Updated: 2024/12/14 17:58:22 by sthrodri         ###   ########.fr       */
+/*   Created: 2024/10/17 15:38:59 by sthrodri          #+#    #+#             */
+/*   Updated: 2024/10/24 14:24:15 by sthrodri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	*ft_memset(void *s, int argument, size_t length)
+void	*ft_memset(void *s, int c, size_t n)
 {
-	size_t			i;
-	unsigned char	*str;
-
-	i = 0;
-	str = (unsigned char *)s;
-	while (i < length)
-	{
-		str[i] = (unsigned char) argument;
-		i++;
-	}
+	while (n--)
+		*(unsigned char *)(s + n) = c;
 	return (s);
 }

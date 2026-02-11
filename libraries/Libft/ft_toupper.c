@@ -5,14 +5,16 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: sthrodri <sthrodri@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/14 18:01:59 by sthrodri          #+#    #+#             */
-/*   Updated: 2024/12/14 18:01:59 by sthrodri         ###   ########.fr       */
+/*   Created: 2024/10/09 10:31:03 by sthrodri          #+#    #+#             */
+/*   Updated: 2024/10/24 14:31:44 by sthrodri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_toupper(int argument)
+int	ft_toupper(int c)
 {
-	if (argument >= 'a' && argument <= 'z')
-		argument -= 32;
-	return (argument);
+	if (c >= 'a' && c <= 'z')
+	{
+		c -= 32;
+	}
+	return (c);
 }

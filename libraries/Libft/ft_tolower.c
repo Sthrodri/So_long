@@ -5,14 +5,16 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: sthrodri <sthrodri@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/14 18:01:50 by sthrodri          #+#    #+#             */
-/*   Updated: 2024/12/14 18:01:50 by sthrodri         ###   ########.fr       */
+/*   Created: 2024/10/24 14:28:11 by sthrodri          #+#    #+#             */
+/*   Updated: 2024/10/24 14:41:14 by sthrodri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_tolower(int argument)
+int	ft_tolower(int c)
 {
-	if (argument >= 'A' && argument <= 'Z')
-		argument += 32;
-	return (argument);
+	if (c >= 'A' && c <= 'Z')
+	{
+		return (c + 32);
+	}
+	return (c);
 }

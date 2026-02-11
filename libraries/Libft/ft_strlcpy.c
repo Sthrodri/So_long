@@ -5,25 +5,28 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: sthrodri <sthrodri@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/14 18:00:28 by sthrodri          #+#    #+#             */
-/*   Updated: 2024/12/14 18:00:28 by sthrodri         ###   ########.fr       */
+/*   Created: 2024/10/09 11:02:50 by sthrodri          #+#    #+#             */
+/*   Updated: 2024/10/24 14:25:36 by sthrodri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-size_t	ft_strlcpy(char *dest, const char *src, size_t destsize)
+size_t	ft_strlcpy(char *dst, const char *src, size_t size)
 {
 	size_t	i;
 
 	i = 0;
-	if (destsize <= 0)
-		return (ft_strlen(src));
-	while (src[i] && i < destsize - 1)
+	if (size > 0)
 	{
-		dest[i] = src[i];
-		i++;
+		while (src[i] && i < (size - 1))
+		{
+			dst[i] = src[i];
+			i++;
+		}
+		dst[i] = '\0';
 	}
-	dest[i] = '\0';
-	return (ft_strlen(src));
+	while (src[i])
+		i++;
+	return (i);
 }

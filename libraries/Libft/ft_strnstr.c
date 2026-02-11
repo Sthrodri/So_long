@@ -5,29 +5,27 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: sthrodri <sthrodri@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/14 18:01:15 by sthrodri          #+#    #+#             */
-/*   Updated: 2024/12/14 18:01:15 by sthrodri         ###   ########.fr       */
+/*   Created: 2024/10/11 18:13:17 by sthrodri          #+#    #+#             */
+/*   Updated: 2024/10/24 14:26:04 by sthrodri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-char	*ft_strnstr(const char *str, const char *to_find, size_t size)
+char	*ft_strnstr(const char *big, const char *little, size_t len)
 {
 	size_t	i;
-	size_t	find_size;
+	size_t	little_len;
 
 	i = 0;
-	find_size = ft_strlen(to_find);
-	if (!find_size)
-		return ((char *) str);
-	if (!size)
-		return (0);
-	while (str[i] && i + find_size <= size)
+	little_len = ft_strlen(little);
+	if (little_len == 0)
+		return ((char *)big);
+	while (*big && i <= len)
 	{
-		if (!ft_strncmp(&str[i], to_find, find_size))
-			return ((char *) &str[i]);
-		i++;
+		if (len - i++ >= little_len && !ft_strncmp(big, little, little_len))
+			return ((char *)big);
+		big++;
 	}
 	return (0);
 }

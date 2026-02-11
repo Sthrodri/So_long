@@ -5,24 +5,24 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: sthrodri <sthrodri@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/14 17:57:28 by sthrodri          #+#    #+#             */
-/*   Updated: 2024/12/14 17:57:28 by sthrodri         ###   ########.fr       */
+/*   Created: 2024/10/18 14:32:59 by sthrodri          #+#    #+#             */
+/*   Updated: 2024/10/24 14:32:18 by sthrodri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	*ft_memchr(const void *str, int argument, size_t size)
+void	*ft_memchr(const void *s, int c, size_t n)
 {
-	unsigned char	*s;
-	size_t			i;
+	char	*str;
+	size_t	i;
 
 	i = 0;
-	s = (unsigned char *) str;
-	while (i < size)
+	str = (char *)s;
+	while (i < n)
 	{
-		if (*(s + i) == (unsigned char) argument)
-			return ((void *) s + i);
+		if ((unsigned char)str[i] == (unsigned char)c)
+			return ((char *)s + i);
 		i++;
 	}
 	return (NULL);

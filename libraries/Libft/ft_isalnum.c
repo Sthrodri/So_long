@@ -5,14 +5,14 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: sthrodri <sthrodri@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/14 17:53:33 by sthrodri          #+#    #+#             */
-/*   Updated: 2024/12/14 17:53:33 by sthrodri         ###   ########.fr       */
+/*   Created: 2024/10/09 09:58:31 by sthrodri          #+#    #+#             */
+/*   Updated: 2024/10/24 14:58:21 by sthrodri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_isalnum(int argument)
+int	ft_isalnum(int c)
 {
-	return (ft_isdigit(argument) || ft_isalpha(argument));
+	return (ft_isalpha(c) || ft_isdigit(c));
 }

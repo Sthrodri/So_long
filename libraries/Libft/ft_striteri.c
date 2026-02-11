@@ -5,21 +5,18 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: sthrodri <sthrodri@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/14 17:59:59 by sthrodri          #+#    #+#             */
-/*   Updated: 2024/12/14 17:59:59 by sthrodri         ###   ########.fr       */
+/*   Created: 2024/10/17 11:49:27 by sthrodri          #+#    #+#             */
+/*   Updated: 2024/10/24 14:58:03 by sthrodri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
+
 void	ft_striteri(char *s, void (*f)(unsigned int, char*))
 {
-	unsigned int	i;
+	int		i;
 
-	if (!s || !f)
-		return ;
-	i = 0;
-	while (s[i])
-	{
-		(*f)(i, s + i);
-		i++;
-	}
+	i = -1;
+	while (s[++i])
+		f(i, &s[i]);
 }

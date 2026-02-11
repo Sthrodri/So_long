@@ -5,28 +5,21 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: sthrodri <sthrodri@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/14 17:58:02 by sthrodri          #+#    #+#             */
-/*   Updated: 2024/12/14 17:58:02 by sthrodri         ###   ########.fr       */
+/*   Created: 2024/10/17 16:09:56 by sthrodri          #+#    #+#             */
+/*   Updated: 2024/10/24 14:24:05 by sthrodri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	*ft_memcpy(void *dest, const void *src, size_t length)
+void	*ft_memcpy(void *dest, const void *src, size_t n)
 {
-	size_t		i;
-	char		*dest_ptr;
-	const char	*src_ptr;
+	long int	i;
 
-	i = 0;
+	i = -1;
 	if (!dest && !src)
 		return (NULL);
-	dest_ptr = (char *) dest;
-	src_ptr = (const char *) src;
-	while (i < length)
-	{
-		dest_ptr[i] = src_ptr[i];
-		i++;
-	}
+	while (++i < (long int)n)
+		*(char *)(dest + i) = *(char *)(src + i);
 	return (dest);
 }

@@ -5,23 +5,18 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: sthrodri <sthrodri@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/14 17:59:41 by sthrodri          #+#    #+#             */
-/*   Updated: 2024/12/14 17:59:41 by sthrodri         ###   ########.fr       */
+/*   Created: 2024/10/10 09:50:40 by sthrodri          #+#    #+#             */
+/*   Updated: 2024/10/24 14:24:58 by sthrodri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-char	*ft_strchr(const char *str, int argument)
-{
-	int	i;
+#include "libft.h"
 
-	i = 0;
-	while (str[i])
-	{
-		if ((unsigned char) str[i] == (unsigned char)argument)
-			return ((char *) &str[i]);
-		i++;
-	}
-	if (argument == '\0')
-		return ((char *) &str[i]);
-	return ((void *) 0);
+char	*ft_strchr(const char *s, int c)
+{
+	while (*s && *s != (char)c)
+		s++;
+	if (*s == (char)c)
+		return ((char *)s);
+	return (NULL);
 }

@@ -19,6 +19,7 @@
 # include <X11/X.h>
 # include <X11/keysym.h>
 # include "../libraries/Libft/libft.h"
+# include "../libraries/Get_Next_Line/get_next_line.h"
 
 # define IMG_HEIGHT			100
 # define IMG_WIDTH			100

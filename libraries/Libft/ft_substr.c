@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: sthrodri <sthrodri@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/14 18:01:42 by sthrodri          #+#    #+#             */
-/*   Updated: 2024/12/14 18:01:42 by sthrodri         ###   ########.fr       */
+/*   Created: 2024/10/14 14:46:49 by sthrodri          #+#    #+#             */
+/*   Updated: 2024/10/24 15:11:00 by sthrodri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,23 +14,25 @@
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
-	size_t	substr_length;
-	char	*substr;
+	char	*s_new;
+	size_t	s_len;
 
 	if (!s)
 		return (NULL);
-	substr_length = ft_strlen(s) - start;
-	if (ft_strlen(s) > start)
+	s_len = ft_strlen(s);
+	if (start >= s_len)
+		return (ft_strdup(""));
+	if (s_len - start >= len)
+		s_new = malloc((len + 1) * sizeof(char));
+	else
+		s_new = malloc((s_len - start + 1) * sizeof(char));
+	if (s_new)
 	{
-		if (substr_length > len)
-			substr = (char *) ft_calloc(len + 1, sizeof(char));
-		else
-			substr = (char *) ft_calloc(substr_length + 1, sizeof(char));
-		if (!substr)
-			return (NULL);
-		ft_strlcpy(substr, &s[start], len + 1);
+		if (len > s_len + 1)
+			len = s_len + 1;
+		ft_strlcpy(s_new, (s + start), (len + 1));
 	}
 	else
-		substr = (char *) ft_calloc(1, sizeof(char));
-	return (substr);
+		return (NULL);
+	return (s_new);
 }

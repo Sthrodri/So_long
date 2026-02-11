@@ -5,12 +5,14 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: sthrodri <sthrodri@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/14 17:54:57 by sthrodri          #+#    #+#             */
-/*   Updated: 2024/12/14 17:54:57 by sthrodri         ###   ########.fr       */
+/*   Created: 2024/10/09 09:51:23 by sthrodri          #+#    #+#             */
+/*   Updated: 2024/10/24 14:31:54 by sthrodri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_isdigit(int argument)
+#include "unistd.h"
+
+int	ft_isdigit(int c)
 {
-	return (argument >= '0' && argument <= '9');
+	return (c >= '0' && c <= '9');
 }

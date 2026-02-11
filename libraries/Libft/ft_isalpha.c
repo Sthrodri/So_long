@@ -5,13 +5,18 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: sthrodri <sthrodri@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/14 17:53:45 by sthrodri          #+#    #+#             */
-/*   Updated: 2024/12/14 17:53:45 by sthrodri         ###   ########.fr       */
+/*   Created: 2024/10/24 14:23:04 by sthrodri          #+#    #+#             */
+/*   Updated: 2024/10/24 14:34:46 by sthrodri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_isalpha(int argument)
+#include "libft.h"
+
+int	ft_isalpha(int ch)
 {
-	return ((argument >= 'a' && argument <= 'z')
-		|| (argument >= 'A' && argument <= 'Z'));
+	if ((ch >= 'a' && ch <= 'z')
+		|| (ch >= 'A' && ch <= 'Z'))
+		return (1);
+	else
+		return (0);
 }

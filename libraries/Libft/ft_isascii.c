@@ -5,12 +5,14 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: sthrodri <sthrodri@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/14 17:54:48 by sthrodri          #+#    #+#             */
-/*   Updated: 2024/12/14 17:54:48 by sthrodri         ###   ########.fr       */
+/*   Created: 2024/10/09 10:12:08 by sthrodri          #+#    #+#             */
+/*   Updated: 2024/10/30 14:44:59 by sthrodri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_isascii(int argument)
+#include "libft.h"
+
+int	ft_isascii(int c)
 {
-	return (argument >= 0 && argument <= 127);
+	return (c >= 0 && c <= 127);
 }

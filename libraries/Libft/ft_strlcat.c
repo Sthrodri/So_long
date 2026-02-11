@@ -5,31 +5,26 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: sthrodri <sthrodri@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/14 18:00:20 by sthrodri          #+#    #+#             */
-/*   Updated: 2024/12/14 18:00:20 by sthrodri         ###   ########.fr       */
+/*   Created: 2024/10/09 17:30:27 by sthrodri          #+#    #+#             */
+/*   Updated: 2024/10/24 14:33:39 by sthrodri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-size_t	ft_strlcat(char *dest, const char *src, size_t dest_size)
+size_t	ft_strlcat(char *dst, const char *src, size_t size)
 {
 	size_t	i;
-	size_t	dest_length;
-	size_t	src_length;
-	size_t	expected_dest_size;
+	size_t	dst_l;
+	size_t	src_l;
 
 	i = 0;
-	dest_length = ft_strlen(dest);
-	src_length = ft_strlen(src);
-	if (dest_size > dest_length)
-	{
-		expected_dest_size = dest_length + src_length;
-		while (src[i] && dest_length < dest_size - 1)
-			dest[dest_length++] = src[i++];
-		dest[dest_length] = 0;
-		return (expected_dest_size);
-	}
-	else
-		return (src_length + dest_size);
+	dst_l = ft_strlen(dst);
+	src_l = ft_strlen(src);
+	if (size <= dst_l)
+		return (src_l + size);
+	while (src[i] && (dst_l + 1) < size)
+		dst[dst_l++] = src[i++];
+	dst[dst_l] = '\0';
+	return (ft_strlen(dst) + ft_strlen(&src[i]));
 }

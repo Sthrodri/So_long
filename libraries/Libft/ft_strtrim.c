@@ -5,50 +5,28 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: sthrodri <sthrodri@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/14 18:01:33 by sthrodri          #+#    #+#             */
-/*   Updated: 2024/12/14 18:01:33 by sthrodri         ###   ########.fr       */
+/*   Created: 2024/10/15 13:06:30 by sthrodri          #+#    #+#             */
+/*   Updated: 2024/10/24 15:06:36 by sthrodri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-static int	ft_isunwanted(char c, char const *unwanted);
-
 char	*ft_strtrim(char const *s1, char const *set)
 {
-	size_t	start;
-	size_t	final;
-	char	*str;
+	char	*s1_new;
+	size_t	s1_len;
 
 	if (!s1 || !set)
 		return (NULL);
-	start = 0;
-	final = ft_strlen(s1) - 1;
-	while (ft_isunwanted(s1[start], set) && s1[start])
-		start++;
-	while (ft_isunwanted(s1[final], set) && final > 0)
-		final--;
-	if (final < start)
-	{
-		str = ft_calloc(1, 1);
-		return (str);
-	}
-	str = ft_substr(s1, start, final - start + 1);
-	if (!str)
+	while (*s1 && ft_strchr(set, *s1))
+		s1++;
+	s1_len = ft_strlen(s1) + 1;
+	while (s1_len && ft_strchr(set, s1[s1_len - 1]))
+		s1_len--;
+	s1_new = (char *) malloc((s1_len + 1) * sizeof(char));
+	if (!s1_new)
 		return (NULL);
-	return (str);
-}
-
-static int	ft_isunwanted(char c, char const *unwanted)
-{
-	int	i;
-
-	i = 0;
-	while (unwanted[i])
-	{
-		if (unwanted[i] == c)
-			return (1);
-		i++;
-	}
-	return (0);
+	ft_strlcpy(s1_new, s1, s1_len + 1);
+	return (s1_new);
 }

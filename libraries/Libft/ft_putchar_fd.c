@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: sthrodri <sthrodri@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/14 17:58:52 by sthrodri          #+#    #+#             */
-/*   Updated: 2024/12/14 17:58:52 by sthrodri         ###   ########.fr       */
+/*   Created: 2024/10/22 18:56:39 by sthrodri          #+#    #+#             */
+/*   Updated: 2024/10/24 14:24:23 by sthrodri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,5 +14,5 @@
 
 void	ft_putchar_fd(char c, int fd)
 {
-	write(fd, &c, sizeof(char));
+	write(fd, &c, 1);
 }

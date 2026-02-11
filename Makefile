@@ -13,11 +13,15 @@
 NAME			= so_long
 
 LIBFT 			= ./libraries/Libft/libft.a
+MLX_DIR			= ./libraries/minilibx-linux
+MLX_LIB			= ${MLX_DIR}/libmlx.a
+GNL_DIR			= ./libraries/Get_Next_Line
 
 CC 				= cc
 
 STANDARD_FLAGS 	= -Wall -Werror -Wextra
-MINILIBX_FLAGS	= -lmlx -lXext -lX11
+MINILIBX_FLAGS	= -L${MLX_DIR} -lmlx -lXext -lX11
+INCLUDES		= -I${MLX_DIR} -I${GNL_DIR}
 
 VALGRIND		= @valgrind --leak-check=full --show-leak-kinds=all \
 --track-origins=yes --quiet --tool=memcheck --keep-debuginfo=yes
@@ -37,11 +41,13 @@ SRCS 			= $(addprefix $(SRCS_DIR),\
 				ft_render_map.c		\
 				ft_utils.c)
 
-all:			${LIBFT} ${NAME}
+SRCS 			+= ${GNL_DIR}/get_next_line.c
+
+all:			${LIBFT} ${MLX_LIB} ${NAME}
 
 
-${NAME}: 		
-				${CC} ${SRCS} ${LIBFT} ${STANDARD_FLAGS} ${MINILIBX_FLAGS} -no-pie -o ${NAME}
+${NAME}:		
+				${CC} ${SRCS} ${LIBFT} ${STANDARD_FLAGS} ${INCLUDES} ${MINILIBX_FLAGS} -no-pie -o ${NAME}
 				@echo "$(NAME): $(GREEN)$(NAME) was compiled.$(RESET)"
 				@echo
 
@@ -49,8 +55,12 @@ ${LIBFT}:
 				@echo
 				make bonus -C libraries/Libft
 
+${MLX_LIB}:
+				make -C ${MLX_DIR}
+
 clean:
 				make clean -C libraries/Libft
+				make clean -C ${MLX_DIR}
 				@echo
 
 fclean:

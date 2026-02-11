@@ -5,114 +5,62 @@
 #                                                     +:+ +:+         +:+      #
 #    By: sthrodri <sthrodri@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2024/12/14 18:04:23 by sthrodri          #+#    #+#              #
-#    Updated: 2024/12/14 18:04:23 by sthrodri         ###   ########.fr        #
+#    Created: 2024/10/24 09:11:48 by sthrodri          #+#    #+#              #
+#    Updated: 2024/10/24 09:48:38 by sthrodri         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME		= libft.a
+NAME := libft.a
 
-GREEN		= \033[0;32m
-RED			= \033[0;31m
-RESET		= \033[0m
+SRC := ft_isalpha.c\
+	ft_isdigit.c\
+	ft_strlen.c\
+	ft_isalnum.c\
+	ft_isascii.c\
+	ft_isprint.c\
+	ft_memset.c\
+	ft_bzero.c\
+	ft_memcpy.c\
+	ft_memmove.c\
+	ft_strlcpy.c\
+	ft_strlcat.c\
+	ft_toupper.c\
+	ft_tolower.c\
+	ft_strchr.c\
+	ft_strrchr.c\
+	ft_strncmp.c\
+	ft_memchr.c\
+	ft_memcmp.c\
+	ft_strnstr.c\
+	ft_atoi.c\
+	ft_calloc.c\
+	ft_strdup.c\
+	ft_substr.c\
+	ft_strjoin.c\
+	ft_strtrim.c\
+	ft_split.c\
+	ft_itoa.c\
+	ft_strmapi.c\
+	ft_striteri.c\
+	ft_putchar_fd.c\
+	ft_putstr_fd.c\
+	ft_putendl_fd.c\
+	ft_putnbr_fd.c
+OBJ := $(SRC:.c=.o)
 
-CC 			= clang
+CC := cc
 
-FLAGS 		= -Wall -Werror -Wextra
+CFLAGS := -Wall -Wextra -Werror
 
-REMOVE 		= rm -f
+all: $(NAME)
 
-SRCS 		= ft_isalpha.c 			\
-			ft_isdigit.c 			\
-			ft_isalnum.c 			\
-			ft_isascii.c 			\
-			ft_isprint.c 			\
-			ft_strlen.c 			\
-			ft_memset.c 			\
-			ft_bzero.c 				\
-			ft_memcpy.c 			\
-			ft_memmove.c 			\
-			ft_strlcpy.c 			\
-			ft_strlcat.c 			\
-			ft_toupper.c 			\
-			ft_tolower.c 			\
-			ft_strchr.c 			\
-			ft_strrchr.c 			\
-			ft_strncmp.c			\
-			ft_memchr.c				\
-			ft_memcmp.c				\
-			ft_strnstr.c			\
-			ft_atoi.c 				\
-			ft_strdup.c 			\
-			ft_calloc.c 			\
-			ft_strnstr.c 			\
-			ft_itoa.c 				\
-			ft_substr.c	 			\
-			ft_split.c 				\
-			ft_strjoin.c 			\
-			ft_strtrim.c			\
-			ft_itoa.c 				\
-			ft_strmapi.c 			\
-			ft_striteri.c 			\
-			ft_putchar_fd.c 		\
-			ft_putstr_fd.c 			\
-			ft_putendl_fd.c 		\
-			ft_putnbr_fd.c			\
-			ft_count_occurrences.c	\
-			get_next_line.c			\
-			ft_printf.c				\
-			ft_argument_c.c			\
-			ft_arguments_d_i.c		\
-			ft_argument_p.c			\
-			ft_argument_percent.c	\
-			ft_argument_s.c			\
-			ft_argument_u.c			\
-			ft_arguments_x.c		\
-			ft_print_reversed_str.c	\
-			ft_free_ptr.c			\
-			ft_hex_length.c			\
-			ft_decimal_length.c		\
-			ft_decimal_converter_to_hex.c
-
-BONUS_SRCS  	= ft_lstnew.c	\
-			ft_lstadd_front.c	\
-			ft_lstsize.c		\
-			ft_lstlast.c		\
-			ft_lstadd_back.c	\
-			ft_lstdelone.c		\
-			ft_lstclear.c		\
-			ft_lstiter.c		\
-			ft_lstmap.c
-
-OBJS 		= $(SRCS:.c=.o)
-
-BONUS_OBJS 	= $(BONUS_SRCS:.c=.o)
-
-all:		${NAME}
-
-${NAME}: 	${OBJS}
-			@echo "\n$(NAME): $(GREEN)$(NAME) was created$(RESET)"
-			ar -rcs ${NAME} ${OBJS}
-
-bonus:		${NAME} ${BONUS_OBJS}
-			@echo "\n$(NAME): $(GREEN)$(NAME) was created with Bonus$(RESET)"
-			ar -rcs ${NAME} ${BONUS_OBJS}
-			@echo
-
-.c.o:
-			@echo "\n$(NAME): $(GREEN)object files were created$(RESET)"
-			${CC} ${FLAGS} -c $< -o ${<:.c=.o}
+$(NAME): $(OBJ)
+		ar rcs $(NAME) $(OBJ) 
 
 clean:
-			@echo "\n$(NAME): $(RED)object files were deleted$(RESET)"
-			${REMOVE} ${OBJS} ${BONUS_OBJS}
-			@echo
+		rm -rf $(OBJ)
 
-fclean:		clean
-			@echo "$(NAME): $(RED)$(NAME) was deleted$(RESET)"
-			${REMOVE} ${NAME}
-			@echo
+fclean: clean
+		rm -rf $(NAME) 
 
-rebonus:	fclean bonus
-
-.PHONY:		all clean fclean re bonus rebonus
+re: fclean all                                                                                               

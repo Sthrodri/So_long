@@ -5,29 +5,20 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: sthrodri <sthrodri@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/14 17:58:12 by sthrodri          #+#    #+#             */
-/*   Updated: 2024/12/14 17:58:12 by sthrodri         ###   ########.fr       */
+/*   Created: 2024/10/17 17:43:19 by sthrodri          #+#    #+#             */
+/*   Updated: 2024/10/24 14:24:09 by sthrodri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	*ft_memmove(void *dest, const void *src, size_t length)
+void	*ft_memmove(void *dest, const void *src, size_t n)
 {
-	char		*dest_ptr;
-	const char	*src_ptr;
-
-	dest_ptr = (char *) dest;
-	src_ptr = (const char *) src;
-	if (dest > src)
-	{
-		while (length > 0)
-		{
-			length--;
-			dest_ptr[length] = src_ptr[length];
-		}
-	}
-	else
-		ft_memcpy(dest, src, length);
+	if (!dest && !src)
+		return (NULL);
+	if (dest < src)
+		return (ft_memcpy(dest, src, n));
+	while (n--)
+		*(char *)(dest + n) = *(char *)(src + n);
 	return (dest);
 }

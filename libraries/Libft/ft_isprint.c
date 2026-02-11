@@ -5,12 +5,14 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: sthrodri <sthrodri@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/14 17:55:06 by sthrodri          #+#    #+#             */
-/*   Updated: 2024/12/14 17:55:06 by sthrodri         ###   ########.fr       */
+/*   Created: 2024/10/09 10:26:07 by sthrodri          #+#    #+#             */
+/*   Updated: 2024/10/24 14:38:21 by sthrodri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_isprint(int argument)
+#include "libft.h"
+
+int	ft_isprint(int c)
 {
-	return (argument >= 32 && argument <= 126);
+	return (c >= ' ' && c <= '~');
 }

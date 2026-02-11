@@ -19,14 +19,14 @@ int	ft_error_msg(char *message, t_game *game);
 int	ft_victory(t_game *game)
 {
 	ft_free_all_allocated_memory(game);
-	ft_printf("Parabens vc ganhou!!!");
+	ft_putstr_fd("Congratulations, you won!!!!!!\n", 1);
 	exit (EXIT_SUCCESS);
 }
 
 int	ft_close_game(t_game *game)
 {
 	ft_free_all_allocated_memory(game);
-	ft_printf("CLOSED\n");
+	ft_putstr_fd("CLOSED\n", 1);
 	exit (EXIT_FAILURE);
 }
 
@@ -35,6 +35,8 @@ int	ft_error_msg(char *message, t_game *game)
 	if (game->map_alloc == true)
 		ft_free_map(game);
 	free(game);
-	ft_printf("Error\n""%s\n", message);
+	ft_putstr_fd("Error\n", 2);
+	ft_putstr_fd(message, 2);
+	ft_putstr_fd("\n", 2);
 	exit (EXIT_FAILURE);
 }

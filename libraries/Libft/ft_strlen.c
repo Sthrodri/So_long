@@ -5,19 +5,21 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: sthrodri <sthrodri@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/14 18:00:38 by sthrodri          #+#    #+#             */
-/*   Updated: 2024/12/14 18:00:38 by sthrodri         ###   ########.fr       */
+/*   Created: 2024/10/08 18:01:32 by sthrodri          #+#    #+#             */
+/*   Updated: 2024/10/24 14:25:43 by sthrodri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-size_t	ft_strlen(const char *str)
+size_t	ft_strlen(char const *string)
 {
-	size_t	length;
+	size_t	i;
 
-	length = 0;
-	while (str[length])
-		length++;
-	return (length);
+	i = 0;
+	while (string[i])
+	{
+		i++;
+	}
+	return (i);
 }
